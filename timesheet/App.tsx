@@ -1,20 +1,13 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, Button, View } from "react-native";
+import { useEntries } from "./src/hooks/useEntries";
 
 export default function App() {
+  const { entries, addEntry } = useEntries();
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ marginTop: 80, padding: 20 }}>
+      <Button title="Add test entry" onPress={() =>
+        addEntry({ date: "2026-12-21", start: "09:00", end: "17:00", breakMinutes: "30", note: "" })} />
+      <Text>{entries.length} entries</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
