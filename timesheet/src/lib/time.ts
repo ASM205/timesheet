@@ -42,8 +42,12 @@ export function calcMinutes(
   return e - s - breakMin;
 }
 
-export function validateEntry(input: FormInput): FormErrors {
+export function validateEntry(input: FormInput, today: string = todayString()): FormErrors {
   const errors: FormErrors = {};
+
+  if (!input.date.trim()) errors.date = "Date is required";
+  else if (!isValidDate(input.date)) errors.date = "Enter a valid date (YYYY-MM-DD)";
+  else if (input.date > today) errors.date = "Date can't be in the future";
 
   if (!input.date.trim()) errors.date = "Date is required";
   else if (!isValidDate(input.date)) errors.date = "Enter a valid date (YYYY-MM-DD)";
@@ -84,4 +88,10 @@ export function formatHours(minutes: number): string {
   const m = minutes % 60;
   if (h === 0) return `${m}m`;
   return m === 0 ? `${h}h` : `${h}h ${m}m`;
+}
+/** Today as "YYYY-MM-DD" in the device's local time */
+export function todayString(): string {
+  const n = new Date();
+  const p = (x: number) => String(x).padStart(2, "0");
+  return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
 }

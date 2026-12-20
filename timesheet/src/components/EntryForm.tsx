@@ -3,7 +3,7 @@ import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { FormInput, FormErrors, validateEntry, calcMinutes, formatHours } from "../lib/time";
 import EntryList from "./EntryList";
-
+import { findOverlap } from "../lib/overlap";
 import { Entry } from "../lib/types";
 
 type Props = { entries: Entry[]; onSubmit: (input: FormInput) => void };
@@ -81,15 +81,18 @@ const repeatLast = () => {
       onChange: (_e, selected) => selected && setField(key, toTimeString(selected)),
     });
 
-  const handleSubmit = () => {
-    const found = validateEntry(form);
-    setErrors(found);
-    if (Object.keys(found).length > 0) return;
-    onSubmit(form);
-    // Reset, but keep the date: people often enter several shifts in a row
-    setForm((prev) => ({ ...emptyForm(), date: prev.date }));
-  };
-  
+const handleSubmit = () => {
+  const found = validateEntry(form);
+  // Only check overlap once the basic fields are valid
+  if (Object.keys(found).length === 0) {
+    const clash = findOverlap(form, entries);
+    if (clash) found.end = `Overlaps an existing entry (${clash.start}–${clash.end})`;
+  }
+  setErrors(found);
+  if (Object.keys(found).length > 0) return;
+  onSubmit(form);
+  setForm((prev) => ({ ...emptyForm(), date: prev.date }));
+};
 
   return (
     

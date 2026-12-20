@@ -1,5 +1,6 @@
 import { Entry } from "./types";
 import { weekStart } from "./time";
+export { todayString } from "./time";
 
 export type WeekGroup = {
   weekStart: string; // Monday, "YYYY-MM-DD"
@@ -17,12 +18,6 @@ export function addDays(date: string, days: number): string {
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
 
-/** Today as "YYYY-MM-DD" in the device's local time */
-export function todayString(): string {
-  const n = new Date();
-  const p = (x: number) => String(x).padStart(2, "0");
-  return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
-}
 
 /** "2026-12-21" -> "21 Dec" */
 export function formatShort(date: string): string {
