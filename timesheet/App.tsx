@@ -17,7 +17,8 @@ function Main() {
       }}
       keyboardShouldPersistTaps="handled"
     >
-      <EntryForm onSubmit={addEntry} />
+     <EntryForm entries={entries} onSubmit={addEntry} />
+<EntryList entries={entries} />
       {loaded ? <EntryList entries={entries} /> : <ActivityIndicator style={{ margin: 24 }} />}
     </ScrollView>
   );
