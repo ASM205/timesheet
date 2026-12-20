@@ -1,13 +1,16 @@
-import { Text, Button, View } from "react-native";
+import { ScrollView, Text } from "react-native";
+import EntryForm from "./src/components/EntryForm";
 import { useEntries } from "./src/hooks/useEntries";
 
 export default function App() {
   const { entries, addEntry } = useEntries();
   return (
-    <View style={{ marginTop: 80, padding: 20 }}>
-      <Button title="Add test entry" onPress={() =>
-        addEntry({ date: "2026-12-21", start: "09:00", end: "17:00", breakMinutes: "30", note: "" })} />
-      <Text>{entries.length} entries</Text>
-    </View>
+    <ScrollView
+      style={{ paddingTop: 48, backgroundColor: "#f3f4f6" }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <EntryForm onSubmit={addEntry} />
+      <Text style={{ textAlign: "center" }}>{entries.length} entries</Text>
+    </ScrollView>
   );
 }
